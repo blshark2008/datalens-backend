@@ -20,10 +20,12 @@ LOGGER = logging.getLogger(__name__)
 
 
 def init_apis(app: flask.Flask) -> None:
+    from dl_api_lib.app.control_api.resources import app_settings  # noqa
     from dl_api_lib.app.control_api.resources import connections  # noqa
     from dl_api_lib.app.control_api.resources import dataset  # noqa
     from dl_api_lib.app.control_api.resources import info  # noqa
     from dl_api_lib.app.control_api.resources import monitoring  # noqa
+    from dl_api_lib.app.control_api.resources import hand_data  # noqa
 
     API.init_app(app)
 

@@ -192,4 +192,10 @@ class ControlApiAppFactory[TControlApiAppSettings: ControlApiAppSettings](
 
         init_apis(app)
 
+        # Ensure dashboard_permissions table exists
+        from dl_api_lib.app.control_api.init_dashboard_permissions import (
+            init_dashboard_permissions_table as _ensure_dashboard_permissions_table,
+        )
+        _ensure_dashboard_permissions_table()
+
         return app

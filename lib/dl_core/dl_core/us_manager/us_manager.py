@@ -43,6 +43,7 @@ from dl_core.united_storage_client import (
     USAuthContextBase,
     UStorageClientBase,
 )
+from dl_core.us_app_settings import AppSettingsEntry
 from dl_core.us_connection import get_connection_class
 from dl_core.us_connection_base import ConnectionBase
 from dl_core.us_dataset import Dataset
@@ -55,6 +56,7 @@ from dl_core.us_manager.local_cache import USEntryBuffer
 from dl_core.us_manager.schema_migration.base import BaseEntrySchemaMigration
 from dl_core.us_manager.schema_migration.factory import DefaultEntrySchemaMigrationFactory
 from dl_core.us_manager.schema_migration.factory_base import EntrySchemaMigrationFactoryBase
+from dl_core.us_manager.storage_schemas.app_settings import AppSettingsStorageSchema
 from dl_core.us_manager.storage_schemas.connection_schema_registry import MAP_TYPE_TO_SCHEMA_MAP_TYPE_TO_SCHEMA
 from dl_core.us_manager.storage_schemas.dataset import DatasetStorageSchema
 from dl_core.us_manager.us_entry_serializer import (
@@ -92,6 +94,7 @@ class USManagerBase:
         MAP_TYPE_TO_SCHEMA_MAP_TYPE_TO_SCHEMA,
         {
             Dataset.DataModel: DatasetStorageSchema,
+            AppSettingsEntry.DataModel: AppSettingsStorageSchema,
         },
     )
 
@@ -225,6 +228,9 @@ class USManagerBase:
         try:
             if us_scope == "dataset":
                 return Dataset
+
+            if us_scope == "app_settings":
+                return AppSettingsEntry
 
             if us_scope == "connection":
                 conn_type: ConnectionType
